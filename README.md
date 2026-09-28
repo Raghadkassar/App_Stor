@@ -3,6 +3,9 @@
 ## Description
 Build a Flutter app that lists, adds, edits, and deletes posts.
 
+##Expected Time
+1.5 days
+
 ## Requirements
 - Use Cubit for state management
 - Use Dio for networking
