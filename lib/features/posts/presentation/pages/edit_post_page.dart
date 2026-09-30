@@ -74,8 +74,10 @@ class _EditPostPageState extends State<EditPostPage> {
                            body: bodyController.text,
                     );
                      final cubit = context.read<PostsCubit>();
+                     
                      await cubit.updatePost(updatedPost);
-                     if (!mounted) return;
+                     if (!context.mounted) return;
+
                      Navigator.pop(context);
               },
               child: const Text('Save'),

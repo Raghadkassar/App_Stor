@@ -54,19 +54,30 @@ class PostsPage extends StatelessWidget {
                 return ListTile(
                   title: Text(post.title),
                   subtitle: Text(post.body),
-                trailing: IconButton(
-                 onPressed: () {
-                  Navigator.push(
-                       context,
-                   MaterialPageRoute(
-                    builder: (context) => EditPostPage(
-                   post: post,
-                              ),
-                            ),
-                           );
-                        },
-                    icon: const Icon(Icons.edit),
-                    ),
+                        trailing: Row(
+                           mainAxisSize: MainAxisSize.min,
+                            children: [
+                                IconButton(
+                                onPressed: () {
+                             Navigator.push(
+                              context,
+                             MaterialPageRoute(
+                             builder: (context) => EditPostPage(
+                                  post: post,
+                                       ),
+                                      ),
+                                   );
+                                },
+                                icon: const Icon(Icons.edit),
+                                 ),
+                                    IconButton(
+                                    onPressed: () async {
+                                    await context.read<PostsCubit>().deletePost(post.id);
+                                     },
+                                  icon: const Icon(Icons.delete),
+                                ),
+                          ],
+                       ),
                 );
               },
             );
