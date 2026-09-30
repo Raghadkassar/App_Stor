@@ -1,0 +1,51 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../cubit/posts_cubit.dart';
+import '../cubit/posts_state.dart';
+
+class PostsPage extends StatelessWidget {
+  const PostsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Posts'),
+      ),
+      body: BlocBuilder<PostsCubit, PostsState>(
+        builder: (context, state) {
+          if (state is PostsLoading) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (state is PostsError) {
+            return Center(
+              child: Text(state.message),
+            );
+          }
+
+          if (state is PostsLoaded) {
+            return ListView.builder(
+              itemCount: state.posts.length,
+              itemBuilder: (context, index) {
+                final post = state.posts[index];
+
+                return ListTile(
+                  title: Text(post.title),
+                  subtitle: Text(post.body),
+                );
+              },
+            );
+          }
+
+          return const SizedBox();
+        },
+      ),
+    );
+  }
+}
+
