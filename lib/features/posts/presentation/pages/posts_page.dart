@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/posts_cubit.dart';
 import '../cubit/posts_state.dart';
 import 'add_post_page.dart';
+import 'edit_post_page.dart';
+
 
 class PostsPage extends StatelessWidget {
   const PostsPage({super.key});
@@ -52,6 +54,19 @@ class PostsPage extends StatelessWidget {
                 return ListTile(
                   title: Text(post.title),
                   subtitle: Text(post.body),
+                trailing: IconButton(
+                 onPressed: () {
+                  Navigator.push(
+                       context,
+                   MaterialPageRoute(
+                    builder: (context) => EditPostPage(
+                   post: post,
+                              ),
+                            ),
+                           );
+                        },
+                    icon: const Icon(Icons.edit),
+                    ),
                 );
               },
             );
