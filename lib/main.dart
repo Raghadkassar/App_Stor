@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import 'injection.dart';
-import 'presentation/pages/posts_page.dart';
+import 'core/di/injection.dart';
+import 'features/posts/presentation/pages/posts_page.dart';
 
 void main() {
   runApp(

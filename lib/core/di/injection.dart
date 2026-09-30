@@ -1,14 +1,16 @@
 import 'package:dio/dio.dart';
-import 'data/datasources/posts_remote_data_source_impl.dart';
-import 'data/repositories/posts_repository_impl.dart';
 
-import 'domain/repositories/posts_repository.dart';
-import 'domain/usecases/get_posts.dart';
-import 'domain/usecases/add_post.dart';
-import 'domain/usecases/update_post.dart';
-import 'domain/usecases/delete_post.dart';
+import '../../features/posts/data/datasources/posts_remote_data_source_impl.dart';
+import '../../features/posts/data/repositories/posts_repository_impl.dart';
 
-import 'presentation/cubit/posts_cubit.dart';
+import '../../features/posts/domain/repositories/posts_repository.dart';
+import '../../features/posts/domain/usecases/get_posts.dart';
+import '../../features/posts/domain/usecases/add_post.dart';
+import '../../features/posts/domain/usecases/update_post.dart';
+import '../../features/posts/domain/usecases/delete_post.dart';
+
+import '../../features/posts/presentation/cubit/posts_cubit.dart';
+
 
 
 PostsCubit createPostsCubit() {

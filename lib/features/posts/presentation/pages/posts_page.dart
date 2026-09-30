@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/posts_cubit.dart';
 import '../cubit/posts_state.dart';
+import 'add_post_page.dart';
 
 class PostsPage extends StatelessWidget {
   const PostsPage({super.key});
@@ -12,8 +13,22 @@ class PostsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Posts'),
+  title: const Text('Posts'),
+  actions: [
+    IconButton(
+      onPressed: () {
+     Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const AddPostPage(),
       ),
+    );
+
+      },
+      icon: const Icon(Icons.add),
+    ),
+  ],
+),
       body: BlocBuilder<PostsCubit, PostsState>(
         builder: (context, state) {
           if (state is PostsLoading) {
