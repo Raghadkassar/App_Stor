@@ -9,13 +9,13 @@ import '../../features/posts/domain/usecases/get_posts.dart';
 import '../../features/posts/domain/usecases/add_post.dart';
 import '../../features/posts/domain/usecases/update_post.dart';
 import '../../features/posts/domain/usecases/delete_post.dart';
-
 import '../../features/posts/presentation/cubit/posts_cubit.dart';
+import '../network/dio_factory.dart';
 
 final sl = GetIt.instance;
 
 void initDependencies() {
-  sl.registerLazySingleton<Dio>(() => Dio());
+  sl.registerLazySingleton<Dio>(() => DioFactory.create());
 
   sl.registerLazySingleton<PostsRemoteDataSourceImpl>(
     () => PostsRemoteDataSourceImpl(sl<Dio>()),
