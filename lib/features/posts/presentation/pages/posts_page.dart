@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/posts_cubit.dart';
 import '../cubit/posts_state.dart';
-import 'add_post_page.dart';
-import 'edit_post_page.dart';
+
+import 'package:go_router/go_router.dart';
 
 class PostsPage extends StatelessWidget {
   const PostsPage({super.key});
@@ -17,10 +17,7 @@ class PostsPage extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const AddPostPage()),
-              );
+              context.push('/add-post');
             },
             icon: const Icon(Icons.add),
           ),
@@ -55,12 +52,7 @@ class PostsPage extends StatelessWidget {
                       children: [
                         IconButton(
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => EditPostPage(post: post),
-                              ),
-                            );
+                            context.push('/edit-post', extra: post);
                           },
                           icon: const Icon(Icons.edit),
                         ),
