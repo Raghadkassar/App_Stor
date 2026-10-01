@@ -7,30 +7,26 @@ import '../../domain/usecases/add_post.dart';
 import '../../domain/usecases/update_post.dart';
 import '../../domain/usecases/delete_post.dart';
 
-
 class PostsCubit extends Cubit<PostsState> {
   final GetPostsUseCase getPostsUseCase;
   final AddPostUseCase addPostUseCase;
   final UpdatePostUseCase updatePostUseCase;
   final DeletePostUseCase deletePostUseCase;
 
-
- PostsCubit(
+  PostsCubit(
     this.getPostsUseCase,
     this.addPostUseCase,
     this.updatePostUseCase,
     this.deletePostUseCase,
   ) : super(PostsInitial());
 
-  
-  Future<void> getPosts() async{
+  Future<void> getPosts() async {
     emit(PostsLoading());
-    try{
-        final posts  =await getPostsUseCase();
-        emit(PostsLoaded(posts));
-    } catch(e){
-              emit(PostsError(e.toString()));
-
+    try {
+      final posts = await getPostsUseCase();
+      emit(PostsLoaded(posts));
+    } catch (e) {
+      emit(PostsError(e.toString()));
     }
   }
 
@@ -41,12 +37,7 @@ class PostsCubit extends Cubit<PostsState> {
       if (state is PostsLoaded) {
         final currentPosts = (state as PostsLoaded).posts;
 
-        emit(
-          PostsLoaded([
-            ...currentPosts,
-            newPost,
-          ]),
-        );
+        emit(PostsLoaded([...currentPosts, newPost]));
       }
     } catch (e) {
       emit(PostsError(e.toString()));

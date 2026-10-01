@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -7,7 +6,6 @@ import '../cubit/posts_state.dart';
 import 'add_post_page.dart';
 import 'edit_post_page.dart';
 
-
 class PostsPage extends StatelessWidget {
   const PostsPage({super.key});
 
@@ -15,34 +13,27 @@ class PostsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-  title: const Text('Posts'),
-  actions: [
-    IconButton(
-      onPressed: () {
-     Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const AddPostPage(),
+        title: const Text('Posts'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AddPostPage()),
+              );
+            },
+            icon: const Icon(Icons.add),
+          ),
+        ],
       ),
-    );
-
-      },
-      icon: const Icon(Icons.add),
-    ),
-  ],
-),
       body: BlocBuilder<PostsCubit, PostsState>(
         builder: (context, state) {
           if (state is PostsLoading) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (state is PostsError) {
-            return Center(
-              child: Text(state.message),
-            );
+            return Center(child: Text(state.message));
           }
 
           if (state is PostsLoaded) {
@@ -51,33 +42,39 @@ class PostsPage extends StatelessWidget {
               itemBuilder: (context, index) {
                 final post = state.posts[index];
 
-                return ListTile(
-                  title: Text(post.title),
-                  subtitle: Text(post.body),
-                        trailing: Row(
-                           mainAxisSize: MainAxisSize.min,
-                            children: [
-                                IconButton(
-                                onPressed: () {
-                             Navigator.push(
+                return Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: ListTile(
+                    title: Text(post.title),
+                    subtitle: Text(post.body),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            Navigator.push(
                               context,
-                             MaterialPageRoute(
-                             builder: (context) => EditPostPage(
-                                  post: post,
-                                       ),
-                                      ),
-                                   );
-                                },
-                                icon: const Icon(Icons.edit),
-                                 ),
-                                    IconButton(
-                                    onPressed: () async {
-                                    await context.read<PostsCubit>().deletePost(post.id);
-                                     },
-                                  icon: const Icon(Icons.delete),
-                                ),
-                          ],
-                       ),
+                              MaterialPageRoute(
+                                builder: (context) => EditPostPage(post: post),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.edit),
+                        ),
+                        IconButton(
+                          onPressed: () async {
+                            await context.read<PostsCubit>().deletePost(
+                              post.id,
+                            );
+                          },
+                          icon: const Icon(Icons.delete),
+                        ),
+                      ],
+                    ),
+                  ),
                 );
               },
             );
@@ -89,4 +86,3 @@ class PostsPage extends StatelessWidget {
     );
   }
 }
-

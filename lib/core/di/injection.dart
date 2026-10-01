@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
 
 import '../../features/posts/data/datasources/posts_remote_data_source_impl.dart';
 import '../../features/posts/data/repositories/posts_repository_impl.dart';
@@ -11,25 +12,41 @@ import '../../features/posts/domain/usecases/delete_post.dart';
 
 import '../../features/posts/presentation/cubit/posts_cubit.dart';
 
+final sl = GetIt.instance;
 
+void initDependencies() {
+  sl.registerLazySingleton<Dio>(() => Dio());
 
-PostsCubit createPostsCubit() {
-     final dio=Dio();
-       final remoteDataSource = PostsRemoteDataSourceImpl(dio);
-        
-        
-      final PostsRepository repository =
-      PostsRepositoryImpl(remoteDataSource);
-       final getPostsUseCase = GetPostsUseCase(repository);
-       final addPostUseCase = AddPostUseCase(repository);
-       final updatePostUseCase = UpdatePostUseCase(repository);
-       final deletePostUseCase = DeletePostUseCase(repository);
-       final postsCubit = PostsCubit(
-        getPostsUseCase,
-        addPostUseCase,
-        updatePostUseCase,
-        deletePostUseCase,
-       );
-         return postsCubit;
+  sl.registerLazySingleton<PostsRemoteDataSourceImpl>(
+    () => PostsRemoteDataSourceImpl(sl<Dio>()),
+  );
 
- }
+  sl.registerLazySingleton<PostsRepository>(
+    () => PostsRepositoryImpl(sl<PostsRemoteDataSourceImpl>()),
+  );
+
+  sl.registerLazySingleton<GetPostsUseCase>(
+    () => GetPostsUseCase(sl<PostsRepository>()),
+  );
+
+  sl.registerLazySingleton<AddPostUseCase>(
+    () => AddPostUseCase(sl<PostsRepository>()),
+  );
+
+  sl.registerLazySingleton<UpdatePostUseCase>(
+    () => UpdatePostUseCase(sl<PostsRepository>()),
+  );
+
+  sl.registerLazySingleton<DeletePostUseCase>(
+    () => DeletePostUseCase(sl<PostsRepository>()),
+  );
+
+  sl.registerFactory<PostsCubit>(
+    () => PostsCubit(
+      sl<GetPostsUseCase>(),
+      sl<AddPostUseCase>(),
+      sl<UpdatePostUseCase>(),
+      sl<DeletePostUseCase>(),
+    ),
+  );
+}
