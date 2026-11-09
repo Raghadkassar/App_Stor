@@ -6,9 +6,10 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/posts/presentation/cubit/posts_cubit.dart';
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
-  initDependencies();
+  await initDependencies();
 
   runApp(
     BlocProvider(

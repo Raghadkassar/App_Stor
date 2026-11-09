@@ -1,15 +1,35 @@
 import '../../domain/entities/post.dart';
 import '../../domain/repositories/posts_repository.dart';
+import '../datasources/posts_local_data_source.dart';
 import '../datasources/posts_remote_data_source.dart';
 import '../models/post_model.dart';
 
 class PostsRepositoryImpl implements PostsRepository {
   final PostsRemoteDataSource remoteDataSource;
-  PostsRepositoryImpl(this.remoteDataSource);
+  final PostsLocalDataSource localDataSource;
+
+  PostsRepositoryImpl(
+    this.remoteDataSource,
+    this.localDataSource,
+  );
 
   @override
   Future<List<Post>> getPosts() async {
-    return await remoteDataSource.getPosts();
+    try {
+      final posts = await remoteDataSource.getPosts();
+
+      await localDataSource.cachePosts(posts);
+
+      return posts;
+    } catch (e) {
+      final cachedPosts = await localDataSource.getCachedPosts();
+
+      if (cachedPosts.isNotEmpty) {
+        return cachedPosts;
+      }
+
+      rethrow;
+    }
   }
 
   @override
@@ -20,6 +40,7 @@ class PostsRepositoryImpl implements PostsRepository {
       title: post.title,
       body: post.body,
     );
+
     return await remoteDataSource.addPost(postModel);
   }
 
@@ -31,11 +52,12 @@ class PostsRepositoryImpl implements PostsRepository {
       title: post.title,
       body: post.body,
     );
+
     return await remoteDataSource.updatePost(postModel);
   }
 
   @override
   Future<void> deletePost(int id) async {
-    return await remoteDataSource.deletePost(id);
+    await remoteDataSource.deletePost(id);
   }
 }

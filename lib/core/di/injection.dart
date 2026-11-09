@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/posts/data/datasources/posts_local_data_source_impl.dart';
 import '../../features/posts/data/datasources/posts_remote_data_source_impl.dart';
 import '../../features/posts/data/repositories/posts_repository_impl.dart';
 
@@ -14,15 +16,28 @@ import '../network/dio_factory.dart';
 
 final sl = GetIt.instance;
 
-void initDependencies() {
+Future<void> initDependencies() async {
+  final sharedPreferences = await SharedPreferences.getInstance();
+
+  sl.registerLazySingleton<SharedPreferences>(
+    () => sharedPreferences,
+  );
+
   sl.registerLazySingleton<Dio>(() => DioFactory.create());
 
   sl.registerLazySingleton<PostsRemoteDataSourceImpl>(
     () => PostsRemoteDataSourceImpl(sl<Dio>()),
   );
 
+  sl.registerLazySingleton<PostsLocalDataSourceImpl>(
+    () => PostsLocalDataSourceImpl(sl<SharedPreferences>()),
+  );
+
   sl.registerLazySingleton<PostsRepository>(
-    () => PostsRepositoryImpl(sl<PostsRemoteDataSourceImpl>()),
+    () => PostsRepositoryImpl(
+      sl<PostsRemoteDataSourceImpl>(),
+      sl<PostsLocalDataSourceImpl>(),
+    ),
   );
 
   sl.registerLazySingleton<GetPostsUseCase>(
