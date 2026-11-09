@@ -1,3 +1,4 @@
+
 # 📝 Task: Posts Management (Simple)
 
 ## Description
@@ -21,3 +22,7 @@ Build a Flutter app that lists, adds, edits, and deletes posts.
 - Commit after each finished step, with a clear message
 - Don't push everything in a single commit at the end
 - Do not push to `main`. Always push to your own branch
+=======
+# App_Stor
+An online store app for browsing products, managing a shopping cart, and placing orders with a smooth shopping experience.
+
